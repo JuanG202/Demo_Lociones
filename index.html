@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Política de seguridad de contenidos (solo orígenes permitidos) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- PWA Manifest -->
 <link rel="manifest" href="/manifest.json">
 <!-- PWA Meta tags -->
@@ -14,22 +17,41 @@
 <meta name="description" content="Sistema de administración de ventas de lociones y perfumes">
 <!-- Icono para iOS (Apple Touch Icon) -->
 <link rel="apple-touch-icon" href="/assests/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" type="image/png" href="/assests/administrador.png">
 <title>Perfumes Granja</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- SheetJS con Subresource Integrity (SRI) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </head>
 <body>
 
 <!-- PANTALLA DE LOGIN -->
 <div id="loginScreen" class="login-screen">
-  <div class="login-card">
-    <div class="login-brand">
-      <img src="/assests/icon-192.png" alt="Perfumes Granja">
-      <h1>Perfumes Granja</h1>
-      <p>Demo Frontend Local — Inicia sesión para continuar</p>
-    </div>
+  <div class="login-shell">
+    <aside class="login-showcase">
+      <div class="showcase-brand">
+        <img src="/assests/icon-192.png" alt="Perfumes Granja">
+        <div>Perfumes Granja<small>Ventas e Inventario</small></div>
+      </div>
+      <div class="showcase-copy">
+        <span class="showcase-eyebrow">Demo local · 100% en tu navegador</span>
+        <h2>Tu perfumería, <em>organizada y elegante.</em></h2>
+        <p>Controla esencias, frascos, lociones preparadas, combos, recargas y cartera desde un solo lugar.</p>
+      </div>
+      <ul class="showcase-features">
+        <li><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 8.5A2 2 0 0 0 6.7 21h10.6a2 2 0 0 0 1.7-3.5L14 9V3"/><path d="M7.5 15h9"/></svg></span> Inventario y preparación automática de fragancias</li>
+        <li><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span> Ventas, combos, recargas y cartera en un clic</li>
+        <li><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span> Reportes por lote, control de gastos y usuarios</li>
+      </ul>
+      <div class="showcase-foot">Hecho para Perfumes Granja · Funciona sin conexión</div>
+    </aside>
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/assests/icon-192.png" alt="Perfumes Granja">
+        <h1>Bienvenido de nuevo</h1>
+        <p>Inicia sesión para administrar Perfumes Granja</p>
+      </div>
     <form class="login-form" onsubmit="iniciarSesion(event)">
       <div id="loginError" class="login-error"></div>
       <div class="field">
@@ -51,39 +73,103 @@
       <button type="button" class="btn btn-success btn-sm" onclick="entrarDemo()" style="width:100%;">⚡ Entrar rápido como Demo (Admin)</button>
     </div>
   </div>
+  </div>
 </div>
 
 <!-- APLICACIÓN PRINCIPAL -->
 <div id="appContainer" class="app-hidden">
+<div class="app-shell">
 
-<div class="header">
-  <div>
-    <div class="logo"> Perfumes Granja</div>
-    <div class="subtitle">Sistema de Ventas e Inventario</div>
-  </div>
-  <div class="header-user">
-    <span class="demo-pill">🧪 Demo Local</span>
-    <div class="user-pill">
-      <span id="headerUserName">Usuario</span>
-      <span id="headerUserRole" class="user-role">Usuario</span>
+  <!-- Barra lateral (escritorio) / menú deslizante (móvil) -->
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <div class="sidebar-brand">
+      <img class="brand-logo" src="/assests/icon-192.png" alt="Perfumes Granja">
+      <div class="brand-text">
+        <strong>Perfumes Granja</strong>
+        <span>Ventas e Inventario</span>
+      </div>
     </div>
-    <button type="button" class="btn-logout" onclick="cerrarSesion()">🚪 Salir</button>
-  </div>
-</div>
 
-<div class="tabs">
-  <div class="tab active" data-page="dashboard" onclick="showPage('dashboard')">📊 Dashboard</div>
-  <div class="tab" data-page="inventario" onclick="showPage('inventario')">🧪 Inventario</div>
-  <div class="tab" data-page="ventas" onclick="showPage('ventas')">➕ Registrar</div>
-  <div class="tab" data-page="combos" onclick="showPage('combos')">🎁 Combos</div>
-  <div class="tab" data-page="recargas" onclick="showPage('recargas')">♻️ Recargas</div>
-  <div class="tab" data-page="historial" onclick="showPage('historial')">📋 Historial</div>
-  <div class="tab" data-page="cartera" onclick="showPage('cartera')">💰 Cartera</div>
-  <div class="tab" data-page="lotes" onclick="showPage('lotes')">📦 Lotes</div>
-  <div class="tab" data-page="premium" onclick="showPage('premium')">💎 Lociones 1.1</div>
-  <div class="tab" data-page="consumo" onclick="showPage('consumo')">💸 Consumo</div>
-  <div class="tab app-hidden" data-page="usuarios" id="tabUsuarios" onclick="showPage('usuarios')">👤 Usuarios</div>
-</div>
+    <div class="sidebar-label">Menú principal</div>
+    <nav class="tabs" id="mainNav">
+      <div class="tab active" data-page="dashboard" onclick="showPage('dashboard')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span>
+        <span class="tab-txt">Dashboard</span>
+      </div>
+      <div class="tab" data-page="inventario" onclick="showPage('inventario')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-5 8.5A2 2 0 0 0 6.7 21h10.6a2 2 0 0 0 1.7-3.5L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="tab-txt">Inventario</span>
+      </div>
+      <div class="tab" data-page="ventas" onclick="showPage('ventas')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+        <span class="tab-txt">Registrar venta</span>
+      </div>
+      <div class="tab" data-page="combos" onclick="showPage('combos')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+        <span class="tab-txt">Combos</span>
+      </div>
+      <div class="tab" data-page="recargas" onclick="showPage('recargas')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/><path d="M21 21v-5h-5"/></svg></span>
+        <span class="tab-txt">Recargas</span>
+      </div>
+      <div class="tab" data-page="historial" onclick="showPage('historial')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span>
+        <span class="tab-txt">Historial</span>
+      </div>
+      <div class="tab" data-page="cartera" onclick="showPage('cartera')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M21 10h-5a2.5 2.5 0 0 0 0 5h5v-5Z"/></svg></span>
+        <span class="tab-txt">Cartera</span>
+      </div>
+      <div class="tab" data-page="lotes" onclick="showPage('lotes')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>
+        <span class="tab-txt">Lotes</span>
+      </div>
+      <div class="tab" data-page="premium" onclick="showPage('premium')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4-4 5 10 11L22 9l-4-5H6Z"/><path d="M2 9h20M12 20 8 9l2-5M12 20l4-11-2-5"/></svg></span>
+        <span class="tab-txt">Lociones 1.1</span>
+      </div>
+      <div class="tab" data-page="consumo" onclick="showPage('consumo')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18l-3-2-2 2-3-2-3 2-2-2-3 2V3Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+        <span class="tab-txt">Consumo</span>
+      </div>
+      <div class="tab app-hidden" data-page="usuarios" id="tabUsuarios" onclick="showPage('usuarios')">
+        <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <span class="tab-txt">Usuarios</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="demo-pill">🧪 Modo demo local · datos solo en este navegador</div>
+      <div class="sidebar-version">Perfumes Granja · v1.0</div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+
+  <div class="main">
+    <header class="header">
+      <button type="button" class="menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="header-title">
+        <h1 id="topbarTitle">Dashboard</h1>
+        <p id="topbarSub">Resumen general de tu negocio</p>
+      </div>
+      <div class="header-user">
+        <span class="demo-pill">🧪 Demo Local</span>
+        <div class="user-pill">
+          <span class="user-avatar" id="headerUserAvatar">U</span>
+          <span id="headerUserName">Usuario</span>
+          <span id="headerUserRole" class="user-role">Usuario</span>
+        </div>
+        <button type="button" class="btn-logout" onclick="cerrarSesion()" aria-label="Cerrar sesión">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+          <span>Salir</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-wrap">
 
 <div id="page-dashboard" class="page active">
   <div class="cards" id="statsCards"></div>
@@ -127,6 +213,7 @@
             <div class="inv-tipo-pills" id="invTipoFrascoPills">
               <button type="button" class="inv-tipo-pill active" data-tipo="tradicional" onclick="seleccionarTipoFrasco('tradicional')">🏷️ Tradicional<br><small>30 / 50 / 100 ML</small></button>
               <button type="button" class="inv-tipo-pill" data-tipo="lujo" onclick="seleccionarTipoFrasco('lujo')">✨ De Lujo<br><small>30 / 50 ML</small></button>
+              <button type="button" class="inv-tipo-pill" data-tipo="1.1" onclick="seleccionarTipoFrasco('1.1')">💎 Frasco 1.1<br><small>30 / 50 / 100 ML</small></button>
             </div>
           </div>
           <div>
@@ -228,6 +315,7 @@
     <button class="filter-btn" onclick="filtrarInventario('fijador',this)">🧴 Fijador</button>
     <button class="filter-btn" onclick="filtrarInventario('esencia',this)">🌸 Esencias</button>
     <button class="filter-btn" onclick="filtrarInventario('frasco',this)">🧪 Frascos</button>
+    <button class="filter-btn" onclick="filtrarInventario('frasco_11',this)">💎 Frascos 1.1</button>
     <button class="filter-btn" onclick="filtrarInventario('bajo',this)">⚠️ Stock Bajo</button>
   </div>
 
@@ -404,14 +492,56 @@
 </div>
 
 <div id="page-historial" class="page">
+  <div class="cards" id="historialCards"></div>
+
+  <div class="form-box hist-filter-box">
+    <div class="hist-filter-top">
+      <div class="hist-filter-btns" id="histFechaBtns">
+        <button type="button" class="filter-btn active" data-modo="todos" onclick="setHistModoFecha('todos',this)">Todos</button>
+        <button type="button" class="filter-btn" data-modo="hoy" onclick="setHistModoFecha('hoy',this)">📅 Hoy</button>
+        <button type="button" class="filter-btn" data-modo="dia" onclick="setHistModoFecha('dia',this)">📆 Por día</button>
+        <button type="button" class="filter-btn" data-modo="mes" onclick="setHistModoFecha('mes',this)">🗓️ Por mes</button>
+        <button type="button" class="filter-btn" data-modo="rango" onclick="setHistModoFecha('rango',this)">↔️ Por fechas</button>
+      </div>
+      <button type="button" class="btn btn-sm" style="background:#f1f5f9;color:#334155;" onclick="limpiarFiltrosHistorial()">✕ Limpiar filtros</button>
+    </div>
+
+    <div class="hist-filter-controls app-hidden" id="histCtrlDia">
+      <div class="hist-date-field">
+        <label for="hist_dia">Seleccionar día</label>
+        <input type="date" id="hist_dia" onchange="aplicarFiltroFechaHistorial()">
+      </div>
+    </div>
+
+    <div class="hist-filter-controls app-hidden" id="histCtrlMes">
+      <div class="hist-date-field">
+        <label for="hist_mes">Seleccionar mes</label>
+        <input type="month" id="hist_mes" onchange="aplicarFiltroFechaHistorial()">
+      </div>
+    </div>
+
+    <div class="hist-filter-controls app-hidden" id="histCtrlRango">
+      <div class="hist-date-field">
+        <label for="hist_desde">Desde</label>
+        <input type="date" id="hist_desde" onchange="aplicarFiltroFechaHistorial()">
+      </div>
+      <div class="hist-date-field">
+        <label for="hist_hasta">Hasta</label>
+        <input type="date" id="hist_hasta" onchange="aplicarFiltroFechaHistorial()">
+      </div>
+    </div>
+
+    <div class="hist-filter-info" id="histFiltroInfo"></div>
+  </div>
+
   <div class="table-box">
     <div class="table-header">
       <h2>📋 Todas las Ventas</h2>
-      <input class="search-box" placeholder="🔍 Buscar..." oninput="filtrarHistorial(this.value)">
+      <input class="search-box" id="histSearch" placeholder="🔍 Buscar..." oninput="filtrarHistorial(this.value)">
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Cliente</th><th>Lote</th><th>Loción</th><th>Cant.</th><th>Costo</th><th>Precio</th><th>Total</th><th>Abono</th><th>Restante</th><th>Estado</th><th>Método</th><th>Acciones</th></tr></thead>
+        <thead><tr><th>Fecha</th><th>Cliente</th><th>Lote</th><th>Loción</th><th>Cant.</th><th>Costo</th><th>Precio</th><th>Total</th><th>Abono</th><th>Restante</th><th>Estado</th><th>Método</th><th>Acciones</th></tr></thead>
         <tbody id="historialTabla"></tbody>
       </table>
     </div>
@@ -714,21 +844,99 @@
 <!-- LOCIONES 1.1 -->
 <div id="page-premium" class="page">
   <div class="cards" id="premCards"></div>
-  <div class="form-box">
-    <h2>💎 Registrar Loción 1.1</h2>
-    <div class="form-grid">
-      <div class="field"><label>Cliente</label><input type="text" id="x_cliente" list="clientesList" placeholder="Nombre"></div>
-      <div class="field"><label>Loción 1.1</label><input type="text" id="x_locion" placeholder="Ej: Creed Aventus"></div>
-      <div class="field"><label>Cantidad</label><input type="number" id="x_cantidad" min="1" value="1" oninput="recalcularPremForm()"></div>
-      <div class="field"><label>Costo</label><input type="text" id="x_costo" data-precio oninput="fmtInput(this)" placeholder="0"></div>
-      <div class="field"><label>Precio de venta</label><input type="text" id="x_precio" data-precio oninput="fmtInput(this);recalcularPremForm()" placeholder="0"></div>
-      <div class="field"><label>Estado</label><select id="x_estado" onchange="onPremEstadoChange()"><option value="Pago">✅ Pago completo</option><option value="Debe">🔴 Debe / Abono</option></select></div>
-      <div class="field"><label>💵 Abono ($)</label><input type="text" id="x_abono" data-precio oninput="fmtInput(this);onPremAbonoInput()" placeholder="0"></div>
-      <div class="field"><label>🔴 Restante que debe ($)</label><input type="text" id="x_cuanto" readonly placeholder="0"></div>
-      <div class="field"><label>Método</label><select id="x_metodo"><option>Efectivo</option><option>Nequi</option><option>Transferencia</option><option>Banco</option></select></div>
-      <div class="field" style="align-self:flex-end;display:flex;flex-direction:row;gap:8px;"><button class="btn btn-primary" id="x_btn" onclick="addPrem()">✅ Guardar</button><button class="btn btn-sm" id="x_cancel" style="display:none;background:#e2e8f0;color:#4a5568;" onclick="cancelarEditPrem()">Cancelar</button></div>
+
+  <div class="inv-section-grid">
+    <!-- REGISTRAR VENTA LOCIÓN 1.1 -->
+    <div class="form-box">
+      <h2>💎 Registrar Venta Loción 1.1</h2>
+      <div class="form-grid">
+        <div class="field" style="grid-column:span 2">
+          <label for="x_frasco_11">Frasco 1.1 del inventario (descuenta stock automáticamente)</label>
+          <select id="x_frasco_11" onchange="onSelectFrasco11Venta()"></select>
+        </div>
+        <div class="field"><label>Cliente</label><input type="text" id="x_cliente" list="clientesList" placeholder="Nombre"></div>
+        <div class="field"><label>Loción 1.1</label><input type="text" id="x_locion" placeholder="Ej: Creed Aventus"></div>
+        <div class="field"><label>Cantidad</label><input type="number" id="x_cantidad" min="1" value="1" oninput="recalcularPremForm();actualizarPreviewFrasco11Venta()"></div>
+        <div class="field"><label>Costo</label><input type="text" id="x_costo" data-precio oninput="fmtInput(this)" placeholder="0"></div>
+        <div class="field"><label>Precio de venta</label><input type="text" id="x_precio" data-precio oninput="fmtInput(this);recalcularPremForm()" placeholder="0"></div>
+        <div class="field"><label>Estado</label><select id="x_estado" onchange="onPremEstadoChange()"><option value="Pago">✅ Pago completo</option><option value="Debe">🔴 Debe / Abono</option></select></div>
+        <div class="field"><label>💵 Abono ($)</label><input type="text" id="x_abono" data-precio oninput="fmtInput(this);onPremAbonoInput()" placeholder="0"></div>
+        <div class="field"><label>🔴 Restante que debe ($)</label><input type="text" id="x_cuanto" readonly placeholder="0"></div>
+        <div class="field"><label>Método</label><select id="x_metodo"><option>Efectivo</option><option>Nequi</option><option>Transferencia</option><option>Banco</option></select></div>
+        <div id="x_inv_preview" class="prep-preview" style="grid-column:1 / -1;margin-top:0;display:none;"></div>
+        <div class="field" style="grid-column:1 / -1;display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="x_btn" onclick="addPrem()">✅ Guardar</button>
+          <button class="btn btn-sm" id="x_cancel" style="display:none;background:#e2e8f0;color:#4a5568;" onclick="cancelarEditPrem()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGREGAR / REPONER FRASCOS 1.1 EN INVENTARIO -->
+    <div class="form-box">
+      <h2 id="p11_formTitle">🧪 Agregar Frascos 1.1 al Inventario</h2>
+      <div class="formula-banner">
+        💎 Los <strong>Frascos 1.1</strong> se sincronizan automáticamente con el módulo principal de <strong>Inventario</strong> y se descuentan solos al registrar una venta 1.1.
+      </div>
+      <div class="form-grid">
+        <div class="field" style="grid-column:span 2">
+          <label for="p11_tamano">Tamaño del Frasco 1.1</label>
+          <input type="hidden" id="p11_tamano" value="100">
+          <div class="size-pills" id="p11SizePills">
+            <button type="button" class="size-pill" data-size="30" onclick="seleccionarTamanoFrasco11(30)">30 ML</button>
+            <button type="button" class="size-pill" data-size="50" onclick="seleccionarTamanoFrasco11(50)">50 ML</button>
+            <button type="button" class="size-pill active" data-size="100" onclick="seleccionarTamanoFrasco11(100)">100 ML</button>
+            <button type="button" class="size-pill" data-size="0" onclick="seleccionarTamanoFrasco11(0)">Otro</button>
+          </div>
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label for="p11_nombre">Nombre / Referencia del Frasco 1.1</label>
+          <input type="text" id="p11_nombre" placeholder="Ej: Frasco 1.1 100 ML, Creed Aventus 1.1...">
+        </div>
+        <div class="field">
+          <label for="p11_cantidad" id="p11_lblCantidad">Cantidad a agregar (und)</label>
+          <input type="number" id="p11_cantidad" min="0" step="1" placeholder="Ej: 10">
+        </div>
+        <div class="field">
+          <label for="p11_minimo">Stock mínimo (alerta)</label>
+          <input type="number" id="p11_minimo" min="0" step="1" value="3">
+        </div>
+        <div class="field">
+          <label for="p11_costo">Costo unitario (opcional)</label>
+          <input type="text" id="p11_costo" data-precio oninput="fmtInput(this)" placeholder="0">
+        </div>
+        <div class="field" style="align-self:flex-end;display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-success" id="p11_btnGuardar" onclick="guardarFrasco11()">✅ Agregar Frasco 1.1</button>
+          <button type="button" class="btn btn-sm" id="p11_btnCancelar" style="display:none;background:#e2e8f0;color:#4a5568;" onclick="limpiarFormFrasco11()">Cancelar</button>
+        </div>
+      </div>
+      <div id="msgP11" style="margin-top:10px;font-weight:600;"></div>
     </div>
   </div>
+
+  <!-- INVENTARIO DE FRASCOS 1.1 -->
+  <div class="table-box" style="margin-bottom:20px;">
+    <div class="table-header">
+      <h2>🧪 Inventario de Frascos 1.1</h2>
+      <input class="search-box" id="p11Search" placeholder="🔍 Buscar frasco 1.1..." oninput="buscarFrascos11(this.value)">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Frasco / Referencia</th>
+            <th>Tamaño</th>
+            <th>Stock Actual</th>
+            <th>Stock Mínimo</th>
+            <th>Estado</th>
+            <th>Costo Unit.</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="premInvTabla"></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="table-box">
     <div class="table-header"><h2>💎 Ventas Lociones 1.1</h2></div>
     <div class="table-wrap">
@@ -887,6 +1095,10 @@
   </div>
 </div>
 
+    </main>
+  </div><!-- /.main -->
+</div><!-- /.app-shell -->
+
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <h3>✏️ Editar Venta</h3>
@@ -999,6 +1211,8 @@ const DEFAULT_DEMO_INVENTARIO = [
   { _id: 'inv-frasco-trad-100', categoria: 'frasco', tipoFrasco: 'tradicional', nombre: 'Frasco Tradicional 100 ML', tamanoMl: 100, unidad: 'unidades', cantidad: 15, minimo: 5, costo: 0 },
   { _id: 'inv-frasco-lujo-30', categoria: 'frasco', tipoFrasco: 'lujo', nombre: 'Frasco De Lujo 30 ML', tamanoMl: 30, unidad: 'unidades', cantidad: 10, minimo: 3, costo: 0 },
   { _id: 'inv-frasco-lujo-50', categoria: 'frasco', tipoFrasco: 'lujo', nombre: 'Frasco De Lujo 50 ML', tamanoMl: 50, unidad: 'unidades', cantidad: 10, minimo: 3, costo: 0 },
+  { _id: 'inv-frasco-11-50', categoria: 'frasco', tipoFrasco: '1.1', nombre: 'Frasco 1.1 50 ML', tamanoMl: 50, unidad: 'unidades', cantidad: 6, minimo: 3, costo: 0 },
+  { _id: 'inv-frasco-11-100', categoria: 'frasco', tipoFrasco: '1.1', nombre: 'Frasco 1.1 100 ML', tamanoMl: 100, unidad: 'unidades', cantidad: 8, minimo: 3, costo: 0 },
   { _id: 'inv-esencia-1', categoria: 'esencia', nombre: 'Sauvage', tamanoMl: 0, unidad: 'g', cantidad: 250, minimo: 45, costo: 0 },
   { _id: 'inv-esencia-2', categoria: 'esencia', nombre: '212 VIP', tamanoMl: 0, unidad: 'g', cantidad: 200, minimo: 45, costo: 0 },
   { _id: 'inv-esencia-3', categoria: 'esencia', nombre: 'Good Girl', tamanoMl: 0, unidad: 'g', cantidad: 150, minimo: 45, costo: 0 },
@@ -1071,6 +1285,20 @@ function seedDemoIfEmpty(){
     localStorage.setItem('pg_demo_v3_frascos', '1');
     localStorage.setItem('pg_demo_v2_g', '1');
   }
+  // Agregar frascos 1.1 de muestra si aún no existen en el inventario local
+  if(localStorage.getItem('pg_demo_v4_frascos_11') !== '1'){
+    const inv = getLocalInventario();
+    const tiene11 = inv.some(i => i.categoria === 'frasco' && (i.tipoFrasco === '1.1' || /1\.1/i.test(i.nombre || '')));
+    if(!tiene11){
+      const now = new Date().toISOString();
+      inv.push(
+        { _id: 'inv-frasco-11-50', categoria: 'frasco', tipoFrasco: '1.1', nombre: 'Frasco 1.1 50 ML', tamanoMl: 50, unidad: 'unidades', cantidad: 6, minimo: 3, costo: 0, createdAt: now },
+        { _id: 'inv-frasco-11-100', categoria: 'frasco', tipoFrasco: '1.1', nombre: 'Frasco 1.1 100 ML', tamanoMl: 100, unidad: 'unidades', cantidad: 8, minimo: 3, costo: 0, createdAt: now }
+      );
+      saveLocalInventario(inv);
+    }
+    localStorage.setItem('pg_demo_v4_frascos_11', '1');
+  }
 }
 
 let authToken = localStorage.getItem('pg_token') || '';
@@ -1110,10 +1338,14 @@ function togglePass(inputId, btn){
 function mostrarApp(){
   document.getElementById('loginScreen').classList.add('app-hidden');
   document.getElementById('appContainer').classList.remove('app-hidden');
+  toggleSidebar(false);
   aplicarPermisosRol();
+  const tabActivo = document.querySelector('.tab.active');
+  actualizarTopbar(tabActivo ? tabActivo.dataset.page : 'dashboard');
 }
 
 function mostrarLogin(mensaje = ''){
+  toggleSidebar(false);
   document.getElementById('appContainer').classList.add('app-hidden');
   document.getElementById('loginScreen').classList.remove('app-hidden');
   const errEl = document.getElementById('loginError');
@@ -1130,6 +1362,8 @@ function aplicarPermisosRol(){
   if(!currentUser) return;
   const esAdmin = currentUser.rol === 'admin';
   document.getElementById('headerUserName').textContent = currentUser.nombre || currentUser.usuario;
+  const avatar = document.getElementById('headerUserAvatar');
+  if(avatar) avatar.textContent = String(currentUser.nombre || currentUser.usuario || 'U').trim().charAt(0).toUpperCase();
   const roleBadge = document.getElementById('headerUserRole');
   roleBadge.textContent = esAdmin ? '👑 Admin' : '👤 Usuario';
   roleBadge.classList.toggle('admin', esAdmin);
@@ -1266,6 +1500,50 @@ function setPV(id,val){
   document.getElementById(id).value = val?Number(val).toLocaleString('es-CO'):'';
 }
 
+// ===== Navegación: barra superior y menú lateral =====
+const PAGE_META = {
+  dashboard:  { title: 'Dashboard',       sub: 'Resumen general de tu negocio' },
+  inventario: { title: 'Inventario',      sub: 'Esencias, fijadores, frascos y preparaciones' },
+  ventas:     { title: 'Registrar venta', sub: 'Agrega ventas, lotes e importa tu catálogo' },
+  combos:     { title: 'Combos',          sub: 'Arma, vende y consulta tus paquetes especiales' },
+  recargas:   { title: 'Recargas',        sub: 'Reenvasado de fragancias para tus clientes' },
+  historial:  { title: 'Historial',       sub: 'Consulta, filtra y edita todas tus ventas' },
+  cartera:    { title: 'Cartera',         sub: 'Pagos, abonos y saldos pendientes por cliente' },
+  lotes:      { title: 'Lotes',           sub: 'Resumen de ventas agrupadas por lote' },
+  premium:    { title: 'Lociones 1.1',    sub: 'Fragancias premium: ventas, frascos y stock' },
+  consumo:    { title: 'Consumo',         sub: 'Gastos, ingresos y saldo de tu negocio' },
+  usuarios:   { title: 'Usuarios',        sub: 'Administra quién puede acceder al sistema' }
+};
+
+function actualizarTopbar(page){
+  const meta = PAGE_META[page] || PAGE_META.dashboard;
+  const titulo = document.getElementById('topbarTitle');
+  const sub = document.getElementById('topbarSub');
+  if(titulo) titulo.textContent = meta.title;
+  if(sub) sub.textContent = meta.sub;
+  document.title = meta.title + ' · Perfumes Granja';
+}
+
+function esMovilSidebar(){
+  return window.matchMedia('(max-width: 1100px)').matches;
+}
+
+function toggleSidebar(abrir){
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  const btn = document.getElementById('menuBtn');
+  if(!sidebar) return;
+  const open = typeof abrir === 'boolean' ? abrir : !sidebar.classList.contains('open');
+  sidebar.classList.toggle('open', open);
+  if(overlay) overlay.classList.toggle('show', open);
+  document.body.classList.toggle('sidebar-open', open);
+  if(btn) btn.setAttribute('aria-expanded', String(open));
+}
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && document.body.classList.contains('sidebar-open')) toggleSidebar(false);
+});
+
 async function showPage(p){
   if(p === 'usuarios' && (!currentUser || currentUser.rol !== 'admin')){
     p = 'dashboard';
@@ -1275,6 +1553,9 @@ async function showPage(p){
   document.getElementById('page-'+p).classList.add('active');
   const activeTab = document.querySelector(`.tab[data-page="${p}"]`);
   if(activeTab) activeTab.classList.add('active');
+  actualizarTopbar(p);
+  if(esMovilSidebar()) toggleSidebar(false);
+  window.scrollTo(0, 0);
   await cargarDatos();
 }
 
@@ -1613,14 +1894,33 @@ function obtenerTamanoFrasco(frasco){
 
 function obtenerTipoFrasco(frasco){
   if(!frasco) return 'tradicional';
-  if(frasco.tipoFrasco === 'lujo' || frasco.tipoFrasco === 'tradicional') return frasco.tipoFrasco;
-  return /lujo/i.test(String(frasco.nombre || '')) ? 'lujo' : 'tradicional';
+  if(frasco.tipoFrasco === 'lujo' || frasco.tipoFrasco === 'tradicional' || frasco.tipoFrasco === '1.1') return frasco.tipoFrasco;
+  const nom = String(frasco.nombre || '');
+  if(/\b1\.1\b/i.test(nom)) return '1.1';
+  return /lujo/i.test(nom) ? 'lujo' : 'tradicional';
+}
+
+function claseBadgeTipoFrasco(tipo){
+  if(tipo === 'lujo') return 'lujo';
+  if(tipo === '1.1') return 'f11';
+  return 'tradicional';
+}
+
+function labelTipoFrasco(tipo){
+  if(tipo === 'lujo') return '✨ De Lujo';
+  if(tipo === '1.1') return '💎 1.1';
+  return '🏷️ Tradicional';
+}
+
+function esFrascoPreparable(item){
+  return item && item.categoria === 'frasco' && obtenerTipoFrasco(item) !== '1.1';
 }
 
 function ordenarFrascos(lista){
+  const rank = t => t === 'tradicional' ? 0 : (t === 'lujo' ? 1 : 2);
   return [...lista].sort((a, b) => {
-    const ta = obtenerTipoFrasco(a) === 'tradicional' ? 0 : 1;
-    const tb = obtenerTipoFrasco(b) === 'tradicional' ? 0 : 1;
+    const ta = rank(obtenerTipoFrasco(a));
+    const tb = rank(obtenerTipoFrasco(b));
     if(ta !== tb) return ta - tb;
     return obtenerTamanoFrasco(a) - obtenerTamanoFrasco(b);
   });
@@ -1669,7 +1969,7 @@ function poblarCatalogoEsenciasDatalist(){
   } else if(cat === 'fijador'){
     dl.innerHTML = `<option value="Fijador / Alcohol Perfumero"><option value="Dipropilenglicol (DPG)"><option value="Alcohol Etílico Perfumero">`;
   } else if(cat === 'frasco'){
-    dl.innerHTML = `<option value="Frasco Tradicional 30 ML"><option value="Frasco Tradicional 50 ML"><option value="Frasco Tradicional 100 ML"><option value="Frasco De Lujo 30 ML"><option value="Frasco De Lujo 50 ML">`;
+    dl.innerHTML = `<option value="Frasco Tradicional 30 ML"><option value="Frasco Tradicional 50 ML"><option value="Frasco Tradicional 100 ML"><option value="Frasco De Lujo 30 ML"><option value="Frasco De Lujo 50 ML"><option value="Frasco 1.1 30 ML"><option value="Frasco 1.1 50 ML"><option value="Frasco 1.1 100 ML">`;
   } else {
     dl.innerHTML = `<option value="Atomizador"><option value="Tapa"><option value="Caja / Empaque"><option value="Etiqueta">`;
   }
@@ -1697,15 +1997,23 @@ function seleccionarCatInv(cat, tamanoOpt, tipoFrascoOpt){
   }
 }
 
+function normalizarTipoFrascoVal(tipo){
+  if(tipo === 'lujo') return 'lujo';
+  if(tipo === '1.1') return '1.1';
+  return 'tradicional';
+}
+
 function seleccionarTipoFrasco(tipo){
-  const tipoNorm = tipo === 'lujo' ? 'lujo' : 'tradicional';
+  const tipoNorm = normalizarTipoFrascoVal(tipo);
   const tipoEl = document.getElementById('inv_tipo_frasco');
   if(tipoEl) tipoEl.value = tipoNorm;
 
   document.querySelectorAll('#invTipoFrascoPills .inv-tipo-pill').forEach(btn => {
-    btn.classList.remove('active', 'active-lujo');
+    btn.classList.remove('active', 'active-lujo', 'active-11');
     if(btn.dataset.tipo === tipoNorm){
-      btn.classList.add(tipoNorm === 'lujo' ? 'active-lujo' : 'active');
+      if(tipoNorm === 'lujo') btn.classList.add('active-lujo');
+      else if(tipoNorm === '1.1') btn.classList.add('active-11');
+      else btn.classList.add('active');
     }
   });
 
@@ -1721,7 +2029,7 @@ function seleccionarTipoFrasco(tipo){
 }
 
 function seleccionarTamanoFrasco(size){
-  const tipo = document.getElementById('inv_tipo_frasco')?.value === 'lujo' ? 'lujo' : 'tradicional';
+  const tipo = normalizarTipoFrascoVal(document.getElementById('inv_tipo_frasco')?.value);
   const safeSize = (tipo === 'lujo' && Number(size) === 100) ? 50 : Number(size);
   const tamEl = document.getElementById('inv_tamano');
   if(tamEl) tamEl.value = String(safeSize);
@@ -1788,13 +2096,13 @@ function onInvTamanoChange(){
   if(editInvId) return;
   const cat = document.getElementById('inv_categoria').value;
   if(cat !== 'frasco') return;
-  const tipo = document.getElementById('inv_tipo_frasco')?.value === 'lujo' ? 'lujo' : 'tradicional';
-  const tipoTxt = tipo === 'lujo' ? 'De Lujo' : 'Tradicional';
+  const tipo = normalizarTipoFrascoVal(document.getElementById('inv_tipo_frasco')?.value);
+  const tipoTxt = tipo === 'lujo' ? 'De Lujo' : (tipo === '1.1' ? '1.1' : 'Tradicional');
   const tam = Number(document.getElementById('inv_tamano').value) || 0;
   const nombreInp = document.getElementById('inv_nombre');
   if(tam === 30) nombreInp.value = `Frasco ${tipoTxt} 30 ML`;
   else if(tam === 50) nombreInp.value = `Frasco ${tipoTxt} 50 ML`;
-  else if(tam === 100 && tipo === 'tradicional') nombreInp.value = `Frasco ${tipoTxt} 100 ML`;
+  else if(tam === 100 && tipo !== 'lujo') nombreInp.value = `Frasco ${tipoTxt} 100 ML`;
   else nombreInp.value = '';
 }
 
@@ -1836,7 +2144,7 @@ function editarInsumo(id){
 
 async function guardarInsumo(){
   const categoria = document.getElementById('inv_categoria').value;
-  const tipoFrasco = categoria === 'frasco' ? (document.getElementById('inv_tipo_frasco')?.value === 'lujo' ? 'lujo' : 'tradicional') : '';
+  const tipoFrasco = categoria === 'frasco' ? normalizarTipoFrascoVal(document.getElementById('inv_tipo_frasco')?.value) : '';
   const tamanoMl = categoria === 'frasco' ? (Number(document.getElementById('inv_tamano').value) || 0) : 0;
   const nombre = document.getElementById('inv_nombre').value.trim();
   const unidad = document.getElementById('inv_unidad').value;
@@ -2106,7 +2414,7 @@ function poblarSelectsPreparacion(){
   const prevFj = selFijador.value;
 
   const esencias = inventario.filter(i => i.categoria === 'esencia').sort((a,b) => a.nombre.localeCompare(b.nombre));
-  const frascos = ordenarFrascos(inventario.filter(i => i.categoria === 'frasco'));
+  const frascos = ordenarFrascos(inventario.filter(esFrascoPreparable));
   const fijadores = inventario.filter(i => i.categoria === 'fijador');
 
   selEsencia.innerHTML = esencias.length
@@ -2288,7 +2596,7 @@ function buscarMovInv(q){
 }
 
 async function restablecerDemo(){
-  if(!confirm('¿Restablecer el inventario demo inicial? (Fijador 500 g, Frascos Tradicionales 30/50/100 ML, Frascos De Lujo 30/50 ML y esencias base)')) return;
+  if(!confirm('¿Restablecer el inventario demo inicial? (Fijador 500 g, Frascos Tradicionales 30/50/100 ML, Frascos De Lujo 30/50 ML, Frascos 1.1 50/100 ML y esencias base)')) return;
   saveLocalInventario(DEFAULT_DEMO_INVENTARIO.map(x => ({...x, createdAt: new Date().toISOString()})));
   saveLocalInvMovs([]);
   saveLocalPreparadas([]);
@@ -2300,6 +2608,7 @@ async function restablecerDemo(){
   localStorage.setItem(LS_KEYS.seeded, '1');
   localStorage.setItem('pg_demo_v2_g', '1');
   localStorage.setItem('pg_demo_v3_frascos', '1');
+  localStorage.setItem('pg_demo_v4_frascos_11', '1');
   if(!getLocalLotes().length) saveLocalLotes(['Lote Demo 1']);
   limpiarFormInsumo();
   await cargarDatos();
@@ -2315,9 +2624,11 @@ function renderInventario(){
   const frascos = inventario.filter(i=>i.categoria==='frasco');
   const trads = frascos.filter(i=>obtenerTipoFrasco(i)==='tradicional');
   const lujos = frascos.filter(i=>obtenerTipoFrasco(i)==='lujo');
+  const frascos11 = frascos.filter(i=>obtenerTipoFrasco(i)==='1.1');
   const sumTam = (arr, ml) => arr.filter(i=>obtenerTamanoFrasco(i)===ml).reduce((a,i)=>a+(Number(i.cantidad)||0),0);
   const totalTrad = trads.reduce((a,i)=>a+(Number(i.cantidad)||0),0);
   const totalLujo = lujos.reduce((a,i)=>a+(Number(i.cantidad)||0),0);
+  const total11 = frascos11.reduce((a,i)=>a+(Number(i.cantidad)||0),0);
   const totalListas = preparadas.reduce((a,p)=>a+(Number(p.cantidadDisponible)||0),0);
 
   document.getElementById('invCards').innerHTML = `
@@ -2325,6 +2636,7 @@ function renderInventario(){
     <div class="card purple"><div class="label">🌸 Esencias (${esencias.length})</div><div class="value">${fmtCant(totalEsencias,'g')}</div><span class="card-action" onclick="seleccionarCatInv('esencia')">+ Agregar esencia</span></div>
     <div class="card"><div class="label">🏷️ Frascos Tradicional</div><div class="value">${fmtCant(totalTrad,'unidades')}</div><div class="card-sub">30ml: ${sumTam(trads,30)} · 50ml: ${sumTam(trads,50)} · 100ml: ${sumTam(trads,100)}</div><span class="card-action" onclick="seleccionarCatInv('frasco',50,'tradicional')">+ Agregar tradicional</span></div>
     <div class="card amber"><div class="label">✨ Frascos De Lujo</div><div class="value">${fmtCant(totalLujo,'unidades')}</div><div class="card-sub">30ml: ${sumTam(lujos,30)} · 50ml: ${sumTam(lujos,50)}</div><span class="card-action" onclick="seleccionarCatInv('frasco',50,'lujo')">+ Agregar de lujo</span></div>
+    <div class="card" style="border-top:3px solid #4f46e5;"><div class="label">💎 Frascos 1.1</div><div class="value" style="color:#4338ca;">${fmtCant(total11,'unidades')}</div><div class="card-sub">30ml: ${sumTam(frascos11,30)} · 50ml: ${sumTam(frascos11,50)} · 100ml: ${sumTam(frascos11,100)}</div><span class="card-action" onclick="seleccionarCatInv('frasco',100,'1.1')">+ Agregar 1.1</span></div>
     <div class="card green"><div class="label">🍾 Lociones Preparadas</div><div class="value">${fmtCant(totalListas,'unidades')}</div><div class="card-sub">Listas para vender</div></div>`;
 
   poblarCatalogoEsenciasDatalist();
@@ -2333,6 +2645,8 @@ function renderInventario(){
   let lista = [...inventario];
   if(filtroInvCat === 'bajo'){
     lista = lista.filter(i => (Number(i.cantidad)||0) <= (Number(i.minimo)||0));
+  } else if(filtroInvCat === 'frasco_11'){
+    lista = lista.filter(i => i.categoria === 'frasco' && obtenerTipoFrasco(i) === '1.1');
   } else if(filtroInvCat !== 'todos'){
     lista = lista.filter(i => i.categoria === filtroInvCat);
   }
@@ -2358,7 +2672,7 @@ function renderInventario(){
     const estadoTxt = cant <= 0 ? '🔴 Agotado' : (cant <= min ? '⚠️ Stock Bajo' : '✅ Disponible');
     const tipoFr = item.categoria === 'frasco' ? obtenerTipoFrasco(item) : '';
     const tipoBadge = item.categoria === 'frasco'
-      ? ` <span class="badge ${tipoFr}">${tipoFr === 'lujo' ? '✨ De Lujo' : '🏷️ Tradicional'}</span>`
+      ? ` <span class="badge ${claseBadgeTipoFrasco(tipoFr)}">${labelTipoFrasco(tipoFr)}</span>`
       : '';
     return `<tr>
       <td><span class="badge ${esc(item.categoria)}">${catLabels[item.categoria] || '📦 Insumo'}</span></td>
@@ -2538,7 +2852,7 @@ function actualizarSelectsVentaInv(){
   const prevEs = selEsencia.value;
   const prevFj = selFijador.value;
 
-  const frascos = ordenarFrascos(inventario.filter(i => i.categoria === 'frasco'));
+  const frascos = ordenarFrascos(inventario.filter(esFrascoPreparable));
   const esencias = inventario.filter(i => i.categoria === 'esencia').sort((a,b)=>a.nombre.localeCompare(b.nombre));
   const fijadores = inventario.filter(i => i.categoria === 'fijador');
 
@@ -2600,17 +2914,152 @@ function actualizarPreviewVentaInv(){
 }
 
 let histFiltro="";
-function filtrarHistorial(q){histFiltro=q.toLowerCase();renderHistorial();}
+let histModoFecha="todos";
+
+function fechaLocalISO(fechaStr){
+  if(!fechaStr) return '';
+  const str = String(fechaStr).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+  const d = new Date(str);
+  if(isNaN(d.getTime())) return str.slice(0, 10);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function formatFechaHoraLocal(fechaStr){
+  if(!fechaStr) return '-';
+  const str = String(fechaStr).trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+  const d = new Date(str);
+  if(isNaN(d.getTime())) return str.slice(0, 16).replace('T', ' ');
+  const f = fechaLocalISO(str);
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${f} ${hh}:${mm}`;
+}
+
+function setHistModoFecha(modo, btn){
+  histModoFecha = modo;
+  document.querySelectorAll('#histFechaBtns .filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn){
+    btn.classList.add('active');
+  } else {
+    document.querySelector(`#histFechaBtns .filter-btn[data-modo="${modo}"]`)?.classList.add('active');
+  }
+  const ctrlDia = document.getElementById('histCtrlDia');
+  const ctrlMes = document.getElementById('histCtrlMes');
+  const ctrlRango = document.getElementById('histCtrlRango');
+  if(ctrlDia) ctrlDia.classList.toggle('app-hidden', modo !== 'dia');
+  if(ctrlMes) ctrlMes.classList.toggle('app-hidden', modo !== 'mes');
+  if(ctrlRango) ctrlRango.classList.toggle('app-hidden', modo !== 'rango');
+
+  const hoy = hoyISO();
+  if(modo === 'dia'){
+    const inp = document.getElementById('hist_dia');
+    if(inp && !inp.value) inp.value = hoy;
+  } else if(modo === 'mes'){
+    const inp = document.getElementById('hist_mes');
+    if(inp && !inp.value) inp.value = hoy.slice(0, 7);
+  } else if(modo === 'rango'){
+    const d1 = document.getElementById('hist_desde');
+    const d2 = document.getElementById('hist_hasta');
+    if(d1 && !d1.value) d1.value = hoy.slice(0, 7) + '-01';
+    if(d2 && !d2.value) d2.value = hoy;
+  }
+  renderHistorial();
+}
+
+function aplicarFiltroFechaHistorial(){
+  renderHistorial();
+}
+
+function limpiarFiltrosHistorial(){
+  histFiltro = "";
+  const searchEl = document.getElementById('histSearch');
+  if(searchEl) searchEl.value = '';
+  const diaEl = document.getElementById('hist_dia');
+  const mesEl = document.getElementById('hist_mes');
+  const desdeEl = document.getElementById('hist_desde');
+  const hastaEl = document.getElementById('hist_hasta');
+  if(diaEl) diaEl.value = '';
+  if(mesEl) mesEl.value = '';
+  if(desdeEl) desdeEl.value = '';
+  if(hastaEl) hastaEl.value = '';
+  setHistModoFecha('todos');
+}
+
+function filtrarHistorial(q){histFiltro=(q||'').toLowerCase();renderHistorial();}
 function renderHistorial(){
   let data = ventas;
-  if(histFiltro) data = data.filter(v=>v.cliente.toLowerCase().includes(histFiltro)||v.locion.toLowerCase().includes(histFiltro)||v.lote.toLowerCase().includes(histFiltro));
+  const hoy = hoyISO();
+  const diaSel = document.getElementById('hist_dia')?.value || '';
+  const mesSel = document.getElementById('hist_mes')?.value || '';
+  const desdeSel = document.getElementById('hist_desde')?.value || '';
+  const hastaSel = document.getElementById('hist_hasta')?.value || '';
+
+  let descFiltro = 'Mostrando todas las ventas';
+  if(histModoFecha === 'hoy'){
+    data = data.filter(v => fechaLocalISO(v.fecha || v.createdAt) === hoy);
+    descFiltro = `Mostrando ventas de hoy (${hoy})`;
+  } else if(histModoFecha === 'dia' && diaSel){
+    data = data.filter(v => fechaLocalISO(v.fecha || v.createdAt) === diaSel);
+    descFiltro = `Mostrando ventas del día ${diaSel}`;
+  } else if(histModoFecha === 'mes' && mesSel){
+    data = data.filter(v => fechaLocalISO(v.fecha || v.createdAt).slice(0, 7) === mesSel);
+    descFiltro = `Mostrando ventas del mes ${mesSel}`;
+  } else if(histModoFecha === 'rango'){
+    data = data.filter(v => {
+      const f = fechaLocalISO(v.fecha || v.createdAt);
+      if(!f) return false;
+      if(desdeSel && f < desdeSel) return false;
+      if(hastaSel && f > hastaSel) return false;
+      return true;
+    });
+    if(desdeSel && hastaSel) descFiltro = `Mostrando ventas del ${desdeSel} al ${hastaSel}`;
+    else if(desdeSel) descFiltro = `Mostrando ventas desde el ${desdeSel}`;
+    else if(hastaSel) descFiltro = `Mostrando ventas hasta el ${hastaSel}`;
+  }
+
+  if(histFiltro){
+    data = data.filter(v =>
+      (v.cliente || '').toLowerCase().includes(histFiltro) ||
+      (v.locion || '').toLowerCase().includes(histFiltro) ||
+      (v.lote || '').toLowerCase().includes(histFiltro) ||
+      fechaLocalISO(v.fecha || v.createdAt).includes(histFiltro)
+    );
+  }
+
+  const infoEl = document.getElementById('histFiltroInfo');
+  if(infoEl){
+    const extraTxt = histFiltro ? ` • Búsqueda: "${histFiltro}"` : '';
+    infoEl.textContent = `${descFiltro}${extraTxt} — ${data.length} resultado(s)`;
+  }
+
+  const cardsEl = document.getElementById('historialCards');
+  if(cardsEl){
+    const totalVentas = data.reduce((a,v)=>a+(Number(v.total)||0),0);
+    const cobrado = data.reduce((a,v)=>a+getAbonoVenta(v),0);
+    const porCobrar = data.reduce((a,v)=>a+getRestanteVenta(v),0);
+    const costoTotal = data.reduce((a,v)=>a+((Number(v.costo)||0)*(Number(v.cantidad)||0)),0);
+    const ganancia = totalVentas - costoTotal;
+    cardsEl.innerHTML = `
+      <div class="card"><div class="label">Ventas Filtradas</div><div class="value">${data.length}</div></div>
+      <div class="card blue"><div class="label">Total Vendido</div><div class="value">${fmt(totalVentas)}</div></div>
+      <div class="card green"><div class="label">Cobrado / Abonos</div><div class="value">${fmt(cobrado)}</div></div>
+      <div class="card red"><div class="label">Por Cobrar</div><div class="value">${fmt(porCobrar)}</div></div>
+      <div class="card purple"><div class="label">Ganancia</div><div class="value">${fmt(ganancia)}</div></div>`;
+  }
+
   document.getElementById("historialTabla").innerHTML = data.map(v=>{
     const abono = getAbonoVenta(v);
     const restante = getRestanteVenta(v);
     const pres = v.presentacion ? ` <small style="color:#64748b;">(${esc(v.presentacion)})</small>` : '';
-    return `<tr><td><strong>${esc(v.cliente)}</strong></td><td>${esc(v.lote)}</td><td>${esc(v.locion)}${pres}</td><td>${v.cantidad}</td><td>${fmt(v.costo)}</td><td>${fmt(v.precio)}</td><td><strong>${fmt(v.total)}</strong></td><td style="color:#16a34a;font-weight:600">${fmt(abono)}</td><td>${restante>0?`<strong style="color:#dc2626">${fmt(restante)}</strong>`:'$0'}</td><td><span class="badge ${v.estado.toLowerCase()}">${v.estado==="Pago"?"✅ Pago":"🔴 Debe"}</span></td><td>${formatMetodosVenta(v)}</td><td><button class="btn btn-primary btn-sm" onclick="abrirModal('${v._id}')">✏️</button>${v.estado==="Debe"?` <button class="btn btn-success btn-sm" onclick="abrirPagoModal('${v._id}')">💵 Abonar</button>`:""}</td></tr>`;
+    const fechaTxt = formatFechaHoraLocal(v.fecha || v.createdAt);
+    return `<tr><td><small style="color:#64748b;">${esc(fechaTxt)}</small></td><td><strong>${esc(v.cliente)}</strong></td><td>${esc(v.lote)}</td><td>${esc(v.locion)}${pres}</td><td>${v.cantidad}</td><td>${fmt(v.costo)}</td><td>${fmt(v.precio)}</td><td><strong>${fmt(v.total)}</strong></td><td style="color:#16a34a;font-weight:600">${fmt(abono)}</td><td>${restante>0?`<strong style="color:#dc2626">${fmt(restante)}</strong>`:'$0'}</td><td><span class="badge ${v.estado.toLowerCase()}">${v.estado==="Pago"?"✅ Pago":"🔴 Debe"}</span></td><td>${formatMetodosVenta(v)}</td><td><button class="btn btn-primary btn-sm" onclick="abrirModal('${v._id}')">✏️</button>${v.estado==="Debe"?` <button class="btn btn-success btn-sm" onclick="abrirPagoModal('${v._id}')">💵 Abonar</button>`:""}</td></tr>`;
   }).join("")
-    || `<tr><td colspan="12" style="text-align:center;padding:30px;color:#a0aec0;">Sin resultados</td></tr>`;
+    || `<tr><td colspan="13" style="text-align:center;padding:30px;color:#a0aec0;">Sin resultados para los filtros seleccionados</td></tr>`;
 }
 
 function filtrarCartera(f,btn){
@@ -3595,6 +4044,218 @@ function renderRecargas(){
 
 /* ===== LOCIONES 1.1 ===== */
 let editPrem = null;
+let editP11Id = null;
+let busquedaP11 = '';
+
+function getFrascos11(){
+  return inventario
+    .filter(i => i.categoria === 'frasco' && obtenerTipoFrasco(i) === '1.1')
+    .sort((a, b) => (obtenerTamanoFrasco(a) - obtenerTamanoFrasco(b)) || (a.nombre || '').localeCompare(b.nombre || ''));
+}
+
+function seleccionarTamanoFrasco11(size){
+  const safeSize = Number(size) || 0;
+  const tamEl = document.getElementById('p11_tamano');
+  if(tamEl) tamEl.value = String(safeSize);
+  document.querySelectorAll('#p11SizePills .size-pill').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.size) === safeSize);
+  });
+  if(!editP11Id){
+    const nom = document.getElementById('p11_nombre');
+    if(nom){
+      nom.value = safeSize > 0 ? `Frasco 1.1 ${safeSize} ML` : '';
+    }
+  }
+}
+
+function limpiarFormFrasco11(){
+  editP11Id = null;
+  if(document.getElementById('p11_formTitle')) document.getElementById('p11_formTitle').textContent = '🧪 Agregar Frascos 1.1 al Inventario';
+  if(document.getElementById('p11_lblCantidad')) document.getElementById('p11_lblCantidad').textContent = 'Cantidad a agregar (und)';
+  if(document.getElementById('p11_btnGuardar')) document.getElementById('p11_btnGuardar').textContent = '✅ Agregar Frasco 1.1';
+  if(document.getElementById('p11_btnCancelar')) document.getElementById('p11_btnCancelar').style.display = 'none';
+  if(document.getElementById('p11_cantidad')) document.getElementById('p11_cantidad').value = '';
+  if(document.getElementById('p11_minimo')) document.getElementById('p11_minimo').value = '3';
+  if(document.getElementById('p11_costo')) document.getElementById('p11_costo').value = '';
+  seleccionarTamanoFrasco11(100);
+}
+
+function editarFrasco11(id){
+  const item = inventario.find(x => x._id === id);
+  if(!item) return;
+  editP11Id = id;
+  const tamVal = [30, 50, 100].includes(Number(item.tamanoMl)) ? Number(item.tamanoMl) : 0;
+  seleccionarTamanoFrasco11(tamVal);
+  if(document.getElementById('p11_nombre')) document.getElementById('p11_nombre').value = item.nombre || '';
+  if(document.getElementById('p11_cantidad')) document.getElementById('p11_cantidad').value = round2(item.cantidad);
+  if(document.getElementById('p11_minimo')) document.getElementById('p11_minimo').value = round2(item.minimo || 0);
+  setPV('p11_costo', item.costo || 0);
+  if(document.getElementById('p11_formTitle')) document.getElementById('p11_formTitle').textContent = '✏️ Editar Frasco 1.1';
+  if(document.getElementById('p11_lblCantidad')) document.getElementById('p11_lblCantidad').textContent = 'Stock actual (und)';
+  if(document.getElementById('p11_btnGuardar')) document.getElementById('p11_btnGuardar').textContent = '💾 Actualizar Frasco 1.1';
+  if(document.getElementById('p11_btnCancelar')) document.getElementById('p11_btnCancelar').style.display = 'inline-block';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+async function guardarFrasco11(){
+  const tamanoMl = Number(document.getElementById('p11_tamano')?.value) || 0;
+  const nombre = (document.getElementById('p11_nombre')?.value || '').trim();
+  const cantRaw = document.getElementById('p11_cantidad')?.value;
+  const cantidad = round2(parseFloat(cantRaw));
+  const minimo = round2(parseFloat(document.getElementById('p11_minimo')?.value) || 0);
+  const costo = getP('p11_costo');
+  const msg = document.getElementById('msgP11');
+
+  if(!nombre){
+    msg.style.color = '#dc2626';
+    msg.textContent = '⚠️ Escribe el nombre o referencia del frasco 1.1.';
+    return;
+  }
+  if(isNaN(cantidad) || cantidad < 0 || (!editP11Id && cantidad <= 0)){
+    msg.style.color = '#dc2626';
+    msg.textContent = editP11Id ? '⚠️ La cantidad debe ser 0 o mayor.' : '⚠️ Ingresa una cantidad mayor a 0.';
+    return;
+  }
+
+  const list = getLocalInventario();
+  const movs = getLocalInvMovs();
+  let textoOk = '';
+
+  if(editP11Id){
+    const idx = list.findIndex(x => x._id === editP11Id);
+    if(idx !== -1){
+      const anterior = round2(list[idx].cantidad);
+      list[idx] = { ...list[idx], categoria: 'frasco', tipoFrasco: '1.1', tamanoMl, nombre, unidad: 'unidades', cantidad, minimo, costo };
+      if(anterior !== cantidad){
+        movs.unshift({
+          _id: uid('mov'),
+          tipo: 'ajuste',
+          fecha: new Date().toISOString(),
+          cantidadFragancias: round2(cantidad - anterior),
+          detalle: `Ajuste manual en ${nombre} (1.1): ${fmtCant(anterior, 'unidades')} → ${fmtCant(cantidad, 'unidades')}`,
+          usuarioNombre: currentUser ? (currentUser.nombre || currentUser.usuario) : ''
+        });
+      }
+      textoOk = `✅ "${nombre}" actualizado (${fmtCant(cantidad, 'unidades')}).`;
+    }
+  } else {
+    const existente = list.find(x =>
+      x.categoria === 'frasco' &&
+      obtenerTipoFrasco(x) === '1.1' &&
+      x.nombre.trim().toLowerCase() === nombre.toLowerCase() &&
+      Number(x.tamanoMl || 0) === tamanoMl
+    );
+    if(existente){
+      existente.cantidad = round2((Number(existente.cantidad) || 0) + cantidad);
+      if(minimo >= 0) existente.minimo = minimo;
+      if(costo > 0) existente.costo = costo;
+      movs.unshift({
+        _id: uid('mov'),
+        tipo: 'ingreso',
+        fecha: new Date().toISOString(),
+        cantidadFragancias: cantidad,
+        detalle: `Reposición de ${existente.nombre} (1.1): +${fmtCant(cantidad, 'unidades')} (Total: ${fmtCant(existente.cantidad, 'unidades')})`,
+        usuarioNombre: currentUser ? (currentUser.nombre || currentUser.usuario) : ''
+      });
+      textoOk = `✅ Se sumaron +${fmtCant(cantidad, 'unidades')} a "${existente.nombre}". Nuevo stock: ${fmtCant(existente.cantidad, 'unidades')}.`;
+    } else {
+      list.push({
+        _id: uid('inv'),
+        categoria: 'frasco',
+        tipoFrasco: '1.1',
+        tamanoMl,
+        nombre,
+        unidad: 'unidades',
+        cantidad,
+        minimo,
+        costo,
+        createdAt: new Date().toISOString()
+      });
+      movs.unshift({
+        _id: uid('mov'),
+        tipo: 'ingreso',
+        fecha: new Date().toISOString(),
+        cantidadFragancias: cantidad,
+        detalle: `Nuevo frasco 1.1 registrado: ${nombre} (+${fmtCant(cantidad, 'unidades')})`,
+        usuarioNombre: currentUser ? (currentUser.nombre || currentUser.usuario) : ''
+      });
+      textoOk = `✅ "${nombre}" agregado al inventario (${fmtCant(cantidad, 'unidades')}).`;
+    }
+  }
+
+  saveLocalInventario(list);
+  saveLocalInvMovs(movs);
+  await cargarDatos();
+  limpiarFormFrasco11();
+  msg.style.color = '#16a34a';
+  msg.textContent = textoOk;
+  setTimeout(() => { if(msg) msg.textContent = ''; }, 4000);
+}
+
+function buscarFrascos11(q){
+  busquedaP11 = (q || '').toLowerCase();
+  renderPrem();
+}
+
+function venderDesdeFrasco11(id){
+  const sel = document.getElementById('x_frasco_11');
+  if(sel){
+    sel.value = id;
+    onSelectFrasco11Venta(true);
+  }
+  document.getElementById('x_cliente')?.focus();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function onSelectFrasco11Venta(forzarCosto = false){
+  const sel = document.getElementById('x_frasco_11');
+  if(!sel) return;
+  const item = inventario.find(i => i._id === sel.value);
+  if(item){
+    const costoInp = document.getElementById('x_costo');
+    if(costoInp && item.costo > 0 && (forzarCosto || !getP('x_costo'))){
+      setPV('x_costo', item.costo);
+    }
+    const locInp = document.getElementById('x_locion');
+    if(locInp && !locInp.value.trim()){
+      locInp.value = item.nombre;
+    }
+  }
+  actualizarPreviewFrasco11Venta();
+}
+
+function actualizarPreviewFrasco11Venta(){
+  const box = document.getElementById('x_inv_preview');
+  const sel = document.getElementById('x_frasco_11');
+  if(!box || !sel) return;
+  const id = sel.value;
+  if(!id){
+    box.style.display = 'none';
+    return;
+  }
+  const item = inventario.find(i => i._id === id);
+  const cant = Math.max(1, parseInt(document.getElementById('x_cantidad')?.value, 10) || 1);
+  if(!item){
+    box.style.display = 'none';
+    return;
+  }
+  let disponible = Number(item.cantidad) || 0;
+  if(editPrem){
+    const prevVenta = prem.find(p => p._id === editPrem);
+    if(prevVenta && prevVenta.frasco11Id === id){
+      disponible += (Number(prevVenta.cantidad) || 0);
+    }
+  }
+  box.style.display = 'block';
+  if(disponible < cant){
+    box.className = 'prep-preview error';
+    box.textContent = `⚠️ Stock insuficiente de ${item.nombre}: necesitas ${cant} und y tienes ${fmtCant(disponible, 'unidades')}.`;
+  } else {
+    box.className = 'prep-preview ok';
+    box.innerHTML = `📉 <strong>Al guardar se descontará:</strong> ${cant} und de <strong>${esc(item.nombre)}</strong> (Quedarán ${fmtCant(round2(disponible - cant), 'unidades')}).`;
+  }
+}
+
 function recalcularPremForm(){
   return syncPagoFormFields({ cantId:'x_cantidad', precioId:'x_precio', estadoId:'x_estado', abonoId:'x_abono', cuantoId:'x_cuanto', modo:'recalc' });
 }
@@ -3609,6 +4270,8 @@ function limpiarPrem(){
   ['x_cliente','x_locion','x_costo','x_precio','x_abono','x_cuanto'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('x_cantidad').value='1';
   document.getElementById('x_estado').value='Pago';
+  if(document.getElementById('x_frasco_11')) document.getElementById('x_frasco_11').value='';
+  if(document.getElementById('x_inv_preview')) document.getElementById('x_inv_preview').style.display='none';
   editPrem = null;
   document.getElementById('x_btn').textContent='✅ Guardar';
   document.getElementById('x_cancel').style.display='none';
@@ -3626,14 +4289,17 @@ function editarPrem(id){
   setPV('x_abono', getAbonoVenta(v));
   document.getElementById('x_cuanto').value = getRestanteVenta(v).toLocaleString('es-CO');
   document.getElementById('x_metodo').value = v.metodo;
+  if(document.getElementById('x_frasco_11')) document.getElementById('x_frasco_11').value = v.frasco11Id || '';
+  actualizarPreviewFrasco11Venta();
   document.getElementById('x_btn').textContent='💾 Actualizar';
   document.getElementById('x_cancel').style.display='inline-block';
   window.scrollTo({top:0,behavior:'smooth'});
 }
 async function addPrem(){
-  const g = id=>document.getElementById(id).value.trim();
+  const g = id=>(document.getElementById(id)?.value || '').trim();
   if(!g('x_cliente')||!g('x_locion')){alert('Cliente y loción son obligatorios');return;}
-  const cantidad = Number(g('x_cantidad'))||1, costo = getP('x_costo'), precio = getP('x_precio');
+  const cantidad = Math.max(1, parseInt(g('x_cantidad'), 10) || 1);
+  const costo = getP('x_costo'), precio = getP('x_precio');
   const total = cantidad*precio;
   let estado = g('x_estado');
   let abono = getP('x_abono');
@@ -3643,18 +4309,85 @@ async function addPrem(){
     if(total > 0 && abono >= total) estado = 'Pago';
   }
   const cuanto = estado === 'Pago' ? 0 : Math.max(0, total - abono);
-  const venta = {cliente:g('x_cliente'),locion:g('x_locion'),cantidad,costo,precio,total,abono,cuanto,estado,metodo:g('x_metodo')};
+  const frasco11Id = g('x_frasco_11');
+  let frasco11Nombre = '';
+
   const list = getLocalPrem();
+  const inv = getLocalInventario();
+  const movs = getLocalInvMovs();
+  const prevVenta = editPrem ? list.find(x => x._id === editPrem) : null;
+
+  // Validar stock antes de modificar
+  if(frasco11Id){
+    const fNew = inv.find(i => i._id === frasco11Id);
+    if(!fNew){
+      alert('El frasco 1.1 seleccionado ya no existe en el inventario.');
+      return;
+    }
+    const devPrev = (prevVenta && prevVenta.frasco11Id === frasco11Id) ? (Number(prevVenta.cantidad) || 0) : 0;
+    const dispReal = round2((Number(fNew.cantidad) || 0) + devPrev);
+    if(dispReal < cantidad){
+      alert(`Stock insuficiente de "${fNew.nombre}". Disponibles: ${fmtCant(dispReal, 'unidades')}.`);
+      return;
+    }
+    frasco11Nombre = fNew.nombre;
+  }
+
+  // Devolver stock anterior si se editó una venta vinculada
+  if(prevVenta && prevVenta.frasco11Id){
+    const fPrev = inv.find(i => i._id === prevVenta.frasco11Id);
+    if(fPrev){
+      fPrev.cantidad = round2((Number(fPrev.cantidad) || 0) + (Number(prevVenta.cantidad) || 0));
+    }
+  }
+
+  // Descontar stock nuevo
+  if(frasco11Id){
+    const fNew = inv.find(i => i._id === frasco11Id);
+    if(fNew){
+      fNew.cantidad = round2(Math.max(0, (Number(fNew.cantidad) || 0) - cantidad));
+    }
+  }
+
+  const venta = {
+    cliente:g('x_cliente'),
+    locion:g('x_locion'),
+    cantidad,costo,precio,total,abono,cuanto,estado,
+    metodo:g('x_metodo'),
+    frasco11Id,
+    frasco11Nombre
+  };
+
   if(editPrem){
     const idx = list.findIndex(x=>x._id===editPrem);
     if(idx!==-1) list[idx] = {...list[idx], ...venta};
+    if((prevVenta?.frasco11Id || '') !== frasco11Id || (Number(prevVenta?.cantidad) || 0) !== cantidad){
+      saveLocalInventario(inv);
+    }
   } else {
     list.unshift({...venta, _id: uid('prem'), createdAt: new Date().toISOString()});
+    if(frasco11Id){
+      saveLocalInventario(inv);
+      movs.unshift({
+        _id: uid('mov'),
+        tipo: 'venta',
+        esLocion11: true,
+        frascoId: frasco11Id,
+        frascoNombre: frasco11Nombre,
+        frascosTotal: cantidad,
+        cantidadFragancias: cantidad,
+        deshecho: false,
+        fecha: new Date().toISOString(),
+        detalle: `Venta Loción 1.1 a ${venta.cliente}: ${cantidad}x ${venta.locion} — Descontó ${cantidad} und de ${frasco11Nombre}`,
+        usuarioNombre: currentUser ? (currentUser.nombre || currentUser.usuario) : ''
+      });
+      saveLocalInvMovs(movs);
+    }
   }
+
   saveLocalPrem(list);
-  await cargarVentas();
+  await cargarDatos();
   limpiarPrem();
-  renderAll();
 }
 async function pagoPrem(id){
   const list = getLocalPrem();
@@ -3664,24 +4397,94 @@ async function pagoPrem(id){
   await cargarVentas(); renderAll();
 }
 async function delPrem(id){
-  if(!confirm('¿Eliminar?')) return;
-  saveLocalPrem(getLocalPrem().filter(x=>x._id!==id));
-  await cargarVentas(); renderAll();
+  const list = getLocalPrem();
+  const venta = list.find(x => x._id === id);
+  if(!venta) return;
+  const msg = venta.frasco11Id
+    ? `¿Eliminar esta venta y devolver ${venta.cantidad} und de "${venta.frasco11Nombre || 'Frasco 1.1'}" al inventario?`
+    : '¿Eliminar?';
+  if(!confirm(msg)) return;
+  if(venta.frasco11Id){
+    const inv = getLocalInventario();
+    const f = inv.find(i => i._id === venta.frasco11Id);
+    if(f){
+      f.cantidad = round2((Number(f.cantidad) || 0) + (Number(venta.cantidad) || 0));
+      saveLocalInventario(inv);
+    }
+  }
+  saveLocalPrem(list.filter(x=>x._id!==id));
+  await cargarDatos();
 }
 function renderPrem(){
   const t = prem.reduce((a,v)=>a+v.total,0);
   const gan = prem.reduce((a,v)=>a+v.total-v.costo*v.cantidad,0);
   const deb = prem.reduce((a,v)=>a+getRestanteVenta(v),0);
   const un = prem.reduce((a,v)=>a+v.cantidad,0);
+  const frascos11 = getFrascos11();
+  const stock11 = frascos11.reduce((a,i)=>a+(Number(i.cantidad)||0), 0);
+  const bajos11 = frascos11.filter(i=>(Number(i.cantidad)||0) <= (Number(i.minimo)||0)).length;
+
   document.getElementById('premCards').innerHTML = `
     <div class="card blue"><div class="label">Total vendido</div><div class="value">${fmt(t)}</div></div>
     <div class="card green"><div class="label">Ganancia</div><div class="value">${fmt(gan)}</div></div>
     <div class="card red"><div class="label">Por cobrar</div><div class="value">${fmt(deb)}</div></div>
-    <div class="card"><div class="label">Unidades</div><div class="value">${un}</div></div>`;
+    <div class="card"><div class="label">Unidades Vendidas</div><div class="value">${un}</div></div>
+    <div class="card ${bajos11>0?'amber':'purple'}"><div class="label">🧪 Stock Frascos 1.1</div><div class="value">${fmtCant(stock11,'unidades')}</div><div class="card-sub">${frascos11.length} ref.${bajos11>0?` · ⚠️ ${bajos11} bajo/agot.`:''}</div></div>`;
+
+  // Poblar selector de frascos 1.1 en formulario de venta
+  const selF11 = document.getElementById('x_frasco_11');
+  if(selF11){
+    const prevVal = selF11.value;
+    selF11.innerHTML = '<option value="">-- No descontar / Registro manual --</option>' +
+      frascos11.map(i => `<option value="${esc(i._id)}" ${i._id===prevVal?'selected':''}>${esc(i.nombre)} (${fmtCant(i.cantidad, 'unidades')} disp.)${i.costo?` — Costo: ${fmt(i.costo)}`:''}</option>`).join('');
+    actualizarPreviewFrasco11Venta();
+  }
+
+  // Inicializar nombre por defecto en formulario de agregar frasco 1.1
+  const p11Nom = document.getElementById('p11_nombre');
+  if(p11Nom && !editP11Id && !p11Nom.value){
+    const rawTam = document.getElementById('p11_tamano')?.value;
+    const tam = rawTam === undefined || rawTam === '' ? 100 : Number(rawTam);
+    if(tam > 0) p11Nom.value = `Frasco 1.1 ${tam} ML`;
+  }
+
+  // Renderizar tabla de Inventario de Frascos 1.1
+  const invTbody = document.getElementById('premInvTabla');
+  if(invTbody){
+    let lista11 = frascos11;
+    if(busquedaP11){
+      lista11 = lista11.filter(i =>
+        (i.nombre || '').toLowerCase().includes(busquedaP11) ||
+        String(i.tamanoMl || '').includes(busquedaP11)
+      );
+    }
+    invTbody.innerHTML = lista11.map(item => {
+      const cant = Number(item.cantidad) || 0;
+      const min = Number(item.minimo) || 0;
+      const estado = cant <= 0 ? 'agotado' : (cant <= min ? 'bajo' : 'disponible');
+      const estadoTxt = cant <= 0 ? '🔴 Agotado' : (cant <= min ? '⚠️ Stock Bajo' : '✅ Disponible');
+      return `<tr>
+        <td><strong>${esc(item.nombre)}</strong> <span class="badge f11">💎 1.1</span></td>
+        <td>${item.tamanoMl ? `${item.tamanoMl} ML` : '-'}</td>
+        <td><strong>${fmtCant(cant, 'unidades')}</strong></td>
+        <td>${fmtCant(min, 'unidades')}</td>
+        <td><span class="badge ${estado}">${estadoTxt}</span></td>
+        <td>${item.costo ? fmt(item.costo) : '-'}</td>
+        <td>
+          <button type="button" class="btn btn-primary btn-sm" onclick="venderDesdeFrasco11('${item._id}')" title="Usar en venta">🛒 Vender</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="abrirStockModal('${item._id}')" title="Sumar stock">➕ Stock</button>
+          <button type="button" class="btn btn-sm" style="background:#e2e8f0;color:#334155;" onclick="editarFrasco11('${item._id}')" title="Editar">✏️</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="eliminarInsumo('${item._id}')" title="Eliminar">🗑️</button>
+        </td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="7" style="text-align:center;padding:24px;color:#a0aec0;">No hay frascos 1.1 en inventario. Agrega uno arriba.</td></tr>';
+  }
+
   document.getElementById('premTabla').innerHTML = prem.map(v=>{
     const abono = getAbonoVenta(v);
     const restante = getRestanteVenta(v);
-    return `<tr><td><strong>${esc(v.cliente)}</strong></td><td>${esc(v.locion)}</td><td>${v.cantidad}</td><td>${fmt(v.costo)}</td><td>${fmt(v.precio)}</td><td><strong>${fmt(v.total)}</strong></td><td style="color:#7c3aed;font-weight:700">${fmt(v.total-v.costo*v.cantidad)}</td><td style="color:#16a34a;font-weight:600">${fmt(abono)}</td><td>${restante>0?`<strong style="color:#dc2626">${fmt(restante)}</strong>`:'$0'}</td><td><span class="badge ${v.estado.toLowerCase()}">${v.estado==='Pago'?'✅ Pago':'🔴 Debe'}</span></td><td>${esc(v.metodo)}</td><td>${v.estado==='Debe'?`<button class="btn btn-success btn-sm" onclick="pagoPrem('${v._id}')">💵 Pagó</button> `:''}<button class="btn btn-primary btn-sm" onclick="editarPrem('${v._id}')">✏️</button> <button class="btn btn-danger btn-sm" onclick="delPrem('${v._id}')">🗑️</button></td></tr>`;
+    const frInfo = v.frasco11Nombre ? `<br><small style="color:#4338ca;">🧪 ${esc(v.frasco11Nombre)}</small>` : '';
+    return `<tr><td><strong>${esc(v.cliente)}</strong></td><td>${esc(v.locion)}${frInfo}</td><td>${v.cantidad}</td><td>${fmt(v.costo)}</td><td>${fmt(v.precio)}</td><td><strong>${fmt(v.total)}</strong></td><td style="color:#7c3aed;font-weight:700">${fmt(v.total-v.costo*v.cantidad)}</td><td style="color:#16a34a;font-weight:600">${fmt(abono)}</td><td>${restante>0?`<strong style="color:#dc2626">${fmt(restante)}</strong>`:'$0'}</td><td><span class="badge ${v.estado.toLowerCase()}">${v.estado==='Pago'?'✅ Pago':'🔴 Debe'}</span></td><td>${esc(v.metodo)}</td><td>${v.estado==='Debe'?`<button class="btn btn-success btn-sm" onclick="pagoPrem('${v._id}')">💵 Pagó</button> `:''}<button class="btn btn-primary btn-sm" onclick="editarPrem('${v._id}')">✏️</button> <button class="btn btn-danger btn-sm" onclick="delPrem('${v._id}')">🗑️</button></td></tr>`;
   }).join('')
     || '<tr><td colspan="12" style="text-align:center;padding:30px;color:#a0aec0;">Sin ventas aún</td></tr>';
 }

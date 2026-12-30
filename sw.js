@@ -1,5 +1,5 @@
 // ===== SERVICE WORKER - Perfumes Granja Demo Local =====
-const CACHE_NAME = 'perfumes-granja-v6';
+const CACHE_NAME = 'perfumes-granja-v7';
 
 // Archivos del app shell que se cachean al instalar
 const SHELL_ASSETS = [
@@ -10,7 +10,7 @@ const SHELL_ASSETS = [
   '/assests/administrador.png',
   '/assests/icon-192.png',
   '/assests/icon-512.png',
-  'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap',
+  'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap',
   'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
 ];
 
@@ -41,6 +41,11 @@ self.addEventListener('activate', event => {
 // ---- FETCH: estrategia según tipo de recurso (100% local, sin backend) ----
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
+
+  // 0) Solo se cachean peticiones GET de http(s) de orígenes permitidos
+  if (event.request.method !== 'GET' || !url.protocol.startsWith('http')) {
+    return;
+  }
 
   // 1) Google Fonts y CDN → Stale-While-Revalidate
   if (url.hostname.includes('fonts.googleapis.com') ||

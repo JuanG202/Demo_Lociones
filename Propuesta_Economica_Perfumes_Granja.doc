@@ -1,0 +1,529 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Propuesta Técnica y Económica — Perfumes Granja</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page {
+    size: letter;
+    margin: 1.5cm;
+  }
+  body {
+    font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+    color: #1e293b;
+    font-size: 9.5pt;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  p {
+    margin: 4px 0 8px 0;
+    font-size: 9.5pt;
+    color: #334155;
+  }
+  h2 {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #1a1a2e;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 3px;
+    margin: 16px 0 8px 0;
+  }
+  ul {
+    margin: 4px 0 8px 18px;
+    font-size: 9pt;
+    color: #334155;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  code {
+    font-family: Consolas, monospace;
+    font-size: 8.5pt;
+    background: #f1f5f9;
+  }
+  th {
+    background: #1a1a2e;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 7px 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 8.5pt;
+    text-align: left;
+  }
+  td {
+    background: #ffffff;
+    color: #334155;
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 8.5pt;
+    vertical-align: top;
+  }
+  .alt { background: #f8fafc; }
+  .rec-hdr { background: #2563eb; color: #ffffff; text-align: center; }
+  .rec { background: #f0f7ff; }
+  .center { text-align: center; }
+  .right { text-align: right; }
+  .ok { color: #16a34a; font-weight: bold; }
+  .muted { color: #94a3b8; }
+  .total-cell {
+    background: #1a1a2e;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 8px;
+    font-size: 9pt;
+    border: 1px solid #cbd5e1;
+  }
+  .total-rec {
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 8px;
+    font-size: 9.5pt;
+    border: 1px solid #cbd5e1;
+  }
+</style>
+</head>
+<body>
+
+<!-- ENCABEZADO -->
+<table style="margin-bottom:0;">
+  <tr>
+    <td style="background:#1a1a2e;color:#ffffff;padding:22px 26px;border:none;">
+      <div style="font-size:8.5pt;color:#93c5fd;font-weight:bold;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Propuesta Técnica y Económica</div>
+      <div style="font-size:19pt;font-weight:bold;color:#ffffff;margin-bottom:4px;">Sistema de Ventas, Inventario y Cartera</div>
+      <div style="font-size:11.5pt;color:#cbd5e1;">Solución web instalable (PWA) para <strong style="color:#93c5fd;">Perfumes Granja</strong></div>
+    </td>
+  </tr>
+</table>
+
+<!-- DATOS GENERALES -->
+<table style="margin-bottom:14px;">
+  <tr>
+    <td style="width:33.3%;background:#f8fafc;padding:7px 10px;">
+      <div style="font-size:7.5pt;color:#64748b;font-weight:bold;text-transform:uppercase;">Presentado por</div>
+      <div style="font-size:9.5pt;color:#1e293b;font-weight:bold;">[Tu Nombre / Mundo Tecnología]</div>
+    </td>
+    <td style="width:33.3%;background:#f8fafc;padding:7px 10px;">
+      <div style="font-size:7.5pt;color:#64748b;font-weight:bold;text-transform:uppercase;">Cliente</div>
+      <div style="font-size:9.5pt;color:#1e293b;font-weight:bold;">[Nombre del Cliente / Perfumes Granja]</div>
+    </td>
+    <td style="width:33.3%;background:#f8fafc;padding:7px 10px;">
+      <div style="font-size:7.5pt;color:#64748b;font-weight:bold;text-transform:uppercase;">Fecha de emisión</div>
+      <div style="font-size:9.5pt;color:#1e293b;font-weight:bold;">29 de diciembre de 2026</div>
+    </td>
+  </tr>
+  <tr>
+    <td style="width:33.3%;background:#f8fafc;padding:7px 10px;">
+      <div style="font-size:7.5pt;color:#64748b;font-weight:bold;text-transform:uppercase;">Validez de la propuesta</div>
+      <div style="font-size:9.5pt;color:#1e293b;font-weight:bold;">15 días calendario</div>
+    </td>
+    <td style="width:33.3%;background:#f8fafc;padding:7px 10px;">
+      <div style="font-size:7.5pt;color:#64748b;font-weight:bold;text-transform:uppercase;">Moneda / Régimen</div>
+      <div style="font-size:9.5pt;color:#1e293b;font-weight:bold;">COP (No responsable de IVA)</div>
+    </td>
+    <td style="width:33.3%;background:#f8fafc;padding:7px 10px;">
+      <div style="font-size:7.5pt;color:#64748b;font-weight:bold;text-transform:uppercase;">Tipo de solución</div>
+      <div style="font-size:9.5pt;color:#1e293b;font-weight:bold;">PWA (Móvil, Tablet y PC)</div>
+    </td>
+  </tr>
+</table>
+
+<!-- 1. RESUMEN EJECUTIVO -->
+<h2>1. Resumen Ejecutivo</h2>
+<p>
+  Con base en el prototipo funcional ya desarrollado y validado (<strong>Perfumes Granja</strong>), se presenta esta propuesta para la entrega y puesta en producción de un <strong>sistema integral de administración para perfumería y venta de lociones</strong>.
+</p>
+<p>
+  La plataforma centraliza la operación diaria del negocio: <strong>control de inventario por fórmulas (esencias, fijador y frascos), preparación de fragancias, combos con rolón de regalo, recargas en frasco del cliente, registro de ventas, cartera con abonos parciales y pagos mixtos, rentabilidad por lotes, línea de lociones 1.1, control de caja/gastos y gestión de usuarios por roles</strong>, accesible desde celular o computador mediante tecnología <strong>PWA (instalable como app y con soporte de caché)</strong>.
+</p>
+
+<!-- 2. MÓDULOS -->
+<h2>2. Módulos y Funcionalidades Incluidas</h2>
+<table>
+  <thead>
+    <tr>
+      <th class="center" style="width:30px;">#</th>
+      <th style="width:160px;">Módulo</th>
+      <th>Descripción de lo que hace el sistema</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center"><strong>1</strong></td>
+      <td><strong>Acceso y Roles</strong></td>
+      <td>Inicio de sesión con usuario/contraseña (mostrar/ocultar clave). Dos niveles: <strong>Administrador</strong> (control total y usuarios) y <strong>Usuario</strong> (operación diaria).</td>
+    </tr>
+    <tr>
+      <td class="center alt"><strong>2</strong></td>
+      <td class="alt"><strong>Dashboard Ejecutivo</strong></td>
+      <td class="alt">Indicadores en tiempo real: <em>Ventas Totales, Cobrado/Abonos, Por Cobrar, Total Clientes, Fijador disponible (g), Frascos disponibles (und) e Insumos en stock bajo</em>, más las últimas 10 ventas.</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>3</strong></td>
+      <td><strong>Inventario y Preparación</strong></td>
+      <td>Control de 4 categorías: <strong>Esencias (g)</strong>, <strong>Fijador (g)</strong>, <strong>Frascos (und)</strong> en <strong>Tradicional (30/50/100 ML)</strong> y <strong>De Lujo (30/50 ML)</strong>, y <strong>Otros insumos</strong>. Alertas de stock bajo/agotado, reposición rápida, catálogo de <strong>más de 300 fragancias</strong> (caballero y dama), <strong>fórmula automática</strong> (30 ML: 14g+2g · 50 ML: 28g+4g · 100 ML: 45g+6g) con ajuste manual, stock de <strong>Lociones Preparadas</strong> e historial con opción <strong>Deshacer</strong>.</td>
+    </tr>
+    <tr>
+      <td class="center alt"><strong>4</strong></td>
+      <td class="alt"><strong>Registro de Ventas y Lotes</strong></td>
+      <td class="alt">Doble modalidad: <strong>desde Lociones Preparadas</strong> (sin doble descuento) o <strong>Sin Preparar</strong> (descuenta frasco + esencia + fijador en vivo). Autocompletado de clientes, cálculo automático de total/abono/restante, métodos de pago (<em>Efectivo, Nequi, Transferencia, Banco, Mío, Consumo propio</em>) y creación de lotes.</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>5</strong></td>
+      <td><strong>Importación desde Excel</strong></td>
+      <td>Carga masiva de archivos <code>.xlsx</code> / <code>.xls</code>: convierte cada hoja en un lote e importa las ventas históricas con sus estados de pago y abonos.</td>
+    </tr>
+    <tr>
+      <td class="center alt"><strong>6</strong></td>
+      <td class="alt"><strong>Combos Promocionales</strong></td>
+      <td class="alt">Armado de combos con <strong>lociones preparadas + rolón de regalo</strong> (ej. 2g de esencia, configurable y opcional). Descuento automático del inventario, venta integrada con cartera y opción <strong>Desarmar</strong> devolviendo los insumos al stock.</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>7</strong></td>
+      <td><strong>Recargas (Reenvasado)</strong></td>
+      <td>Registro de recargas en <strong>frasco del cliente</strong> descontando solo <strong>Esencia + Fijador (0 frascos)</strong>. Sincroniza con Ventas, Cartera, Lotes e Inventario. Tabla agrupada de clientes recurrentes y opción <strong>Deshacer</strong>.</td>
+    </tr>
+    <tr>
+      <td class="center alt"><strong>8</strong></td>
+      <td class="alt"><strong>Historial de Ventas</strong></td>
+      <td class="alt">Consulta consolidada de ventas normales, combos y recargas, con búsqueda en tiempo real por cliente, loción o lote, edición completa y acceso directo a abonos.</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>9</strong></td>
+      <td><strong>Cartera y Abonos Mixtos</strong></td>
+      <td>Cuentas por cobrar con resumen por método de pago (<em>Efectivo, Nequi, Transferencia/Banco</em>), filtros (<em>Todos / Solo Deudas / Solo Pagos</em>) e <strong>historial de pagos parciales y mixtos</strong> por venta.</td>
+    </tr>
+    <tr>
+      <td class="center alt"><strong>10</strong></td>
+      <td class="alt"><strong>Rentabilidad por Lotes</strong></td>
+      <td class="alt">Tarjetas resumen por lote: cantidad de ventas, total vendido, <strong>ganancia neta</strong> (venta − costo), cobrado, por cobrar y desglose por método de pago.</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>11</strong></td>
+      <td><strong>Lociones 1.1 (Premium)</strong></td>
+      <td>Módulo independiente para registrar, editar, liquidar y controlar ventas, costos, ganancias y cartera de la línea premium / réplicas 1.1.</td>
+    </tr>
+    <tr>
+      <td class="center alt"><strong>12</strong></td>
+      <td class="alt"><strong>Consumo de Dinero / Caja</strong></td>
+      <td class="alt">Registro de <strong>Gastos</strong> e <strong>Ingresos/Base inicial</strong> por categorías, con saldo acumulado cronológico (<em>"Deberías tener"</em>), filtros y buscador.</td>
+    </tr>
+    <tr>
+      <td class="center"><strong>13</strong></td>
+      <td><strong>Gestión de Usuarios</strong></td>
+      <td>Panel exclusivo de administrador para crear, editar, cambiar contraseñas, activar/desactivar o eliminar usuarios y asignar roles.</td>
+    </tr>
+    <tr>
+      <td class="center alt"><strong>14</strong></td>
+      <td class="alt"><strong>App Instalable (PWA)</strong></td>
+      <td class="alt">Instalable en Android, iOS y PC con banner propio, íconos, accesos directos (<em>Registrar Venta</em>, <em>Dashboard</em>) y <strong>Service Worker</strong> con caché para carga rápida y soporte sin conexión estable.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SALTO DE PÁGINA -->
+<br clear="all" style="page-break-before:always" />
+
+<!-- 3. CONSIDERACIÓN TÉCNICA -->
+<h2>3. Consideración Técnica Importante (Demo vs. Producción)</h2>
+<table>
+  <tr>
+    <td style="background:#eff6ff;border:1px solid #93c5fd;padding:10px 14px;color:#1e3a8a;font-size:9pt;">
+      <strong>Estado actual del prototipo:</strong> Actualmente funciona como una <strong>versión Demo 100% Frontend</strong>, donde los datos se almacenan únicamente en el navegador del dispositivo (<code>localStorage</code>) y no existe servidor ni base de datos centralizada.
+      <ul style="margin:6px 0 2px 18px;color:#1e3a8a;">
+        <li>Si el negocio opera desde <strong>1 solo dispositivo</strong> y busca la inversión mínima, puede arrancar en modo local.</li>
+        <li>Para operación comercial real (varios celulares/PCs sincronizados, empleados desde distintos lugares, contraseñas encriptadas y protección ante pérdida de datos), <strong>se recomienda la Opción 2 (Sistema en la Nube)</strong>.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- 4. OPCIONES DE INVERSIÓN -->
+<h2>4. Opciones de Inversión</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Característica</th>
+      <th class="center" style="width:105px;">Opción 1<br>Básica (Local)</th>
+      <th class="rec-hdr" style="width:130px;">Opción 2 (*)<br>En la Nube (Recomendada)</th>
+      <th class="center" style="width:110px;">Opción 3<br>Empresarial (Pro)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Los 14 módulos funcionales del demo</td>
+      <td class="center ok">SI</td>
+      <td class="center ok rec">SI</td>
+      <td class="center ok">SI</td>
+    </tr>
+    <tr>
+      <td class="alt">App PWA instalable + diseño móvil/PC</td>
+      <td class="center ok alt">SI</td>
+      <td class="center ok rec">SI</td>
+      <td class="center ok alt">SI</td>
+    </tr>
+    <tr>
+      <td>Pulido final, pruebas y correcciones</td>
+      <td class="center ok">SI</td>
+      <td class="center ok rec">SI</td>
+      <td class="center ok">SI</td>
+    </tr>
+    <tr>
+      <td class="alt"><strong>Backend API + Base de datos en la nube</strong></td>
+      <td class="center muted alt">Solo local</td>
+      <td class="center ok rec">SI</td>
+      <td class="center ok alt">SI</td>
+    </tr>
+    <tr>
+      <td><strong>Sincronización multiusuario y multidispositivo</strong></td>
+      <td class="center muted">1 dispositivo</td>
+      <td class="center ok rec">SI</td>
+      <td class="center ok">SI</td>
+    </tr>
+    <tr>
+      <td class="alt"><strong>Seguridad real</strong> (claves encriptadas + JWT)</td>
+      <td class="center muted alt">Demo local</td>
+      <td class="center ok rec">SI</td>
+      <td class="center ok alt">SI</td>
+    </tr>
+    <tr>
+      <td><strong>Copias de seguridad automáticas</strong></td>
+      <td class="center muted">—</td>
+      <td class="center ok rec">SI</td>
+      <td class="center ok">SI</td>
+    </tr>
+    <tr>
+      <td class="alt"><strong>Despliegue con certificado SSL (HTTPS)</strong></td>
+      <td class="center alt">Estático básico</td>
+      <td class="center ok rec">SI</td>
+      <td class="center ok alt">SI</td>
+    </tr>
+    <tr>
+      <td>Exportación de reportes (Excel / PDF)</td>
+      <td class="center muted">—</td>
+      <td class="center rec">Opcional</td>
+      <td class="center ok">SI</td>
+    </tr>
+    <tr>
+      <td class="alt">Comprobantes compartibles por WhatsApp</td>
+      <td class="center muted alt">—</td>
+      <td class="center muted rec">—</td>
+      <td class="center ok alt">SI</td>
+    </tr>
+    <tr>
+      <td>Gráficas analíticas (ventas/mes, top fragancias)</td>
+      <td class="center muted">—</td>
+      <td class="center muted rec">—</td>
+      <td class="center ok">SI</td>
+    </tr>
+    <tr>
+      <td class="alt">Migración asistida del Excel histórico</td>
+      <td class="center muted alt">—</td>
+      <td class="center rec">Básica</td>
+      <td class="center ok alt">SI</td>
+    </tr>
+    <tr>
+      <td>Capacitación de uso</td>
+      <td class="center">1 sesión (1 h)</td>
+      <td class="center rec">2 sesiones (2 h) + guía</td>
+      <td class="center">2 sesiones + arranque</td>
+    </tr>
+    <tr>
+      <td class="alt">Garantía por errores de programación</td>
+      <td class="center alt">30 días</td>
+      <td class="center rec">60 días</td>
+      <td class="center alt">90 días</td>
+    </tr>
+    <tr>
+      <td>Tiempo estimado de entrega</td>
+      <td class="center">5–7 días hábiles</td>
+      <td class="center rec"><strong>4–5 semanas</strong></td>
+      <td class="center">6–7 semanas</td>
+    </tr>
+    <tr>
+      <td class="total-cell">INVERSIÓN TOTAL (Pago único)</td>
+      <td class="total-cell center">$1.400.000 COP</td>
+      <td class="total-rec center">$3.200.000 COP</td>
+      <td class="total-cell center">$4.200.000 COP</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tr>
+    <td style="background:#f0fdf4;border:1px solid #86efac;padding:8px 12px;color:#14532d;font-size:8.5pt;">
+      <strong>(*) ¿Por qué recomendamos la Opción 2?</strong> Protege la información comercial del negocio, permite que el dueño supervise ventas, cartera e inventario en tiempo real desde su celular mientras su equipo opera desde otros dispositivos, e incluye seguridad real en las cuentas de usuario.
+    </td>
+  </tr>
+</table>
+
+<!-- 5. COSTOS RECURRENTES -->
+<h2>5. Costos Operativos Recurrentes (Opcionales / Externos)</h2>
+<p>Estos valores son independientes del desarrollo y aplican únicamente para las opciones en la nube (<strong>Opción 2 o 3</strong>):</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:170px;">Concepto</th>
+      <th style="width:75px;">Frecuencia</th>
+      <th style="width:135px;">Valor estimado</th>
+      <th>Descripción</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Hosting + Base de datos + SSL</strong></td>
+      <td>Mensual</td>
+      <td>$0 – $80.000 COP/mes</td>
+      <td>Según volumen y proveedor (Render / Railway / Supabase / VPS básico), escalable al crecer.</td>
+    </tr>
+    <tr>
+      <td class="alt"><strong>Dominio propio (.com / .com.co)</strong></td>
+      <td class="alt">Anual</td>
+      <td class="alt">$60.000 – $110.000 COP/año</td>
+      <td class="alt">Opcional, ej. <code>app.perfumesgranja.com</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Soporte y Mantenimiento (Opcional)</strong></td>
+      <td>Mensual</td>
+      <td>$150.000 COP/mes</td>
+      <td>Monitoreo, verificación de respaldos, soporte por WhatsApp y ajustes menores (hasta 3 h/mes).</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 6. CRONOGRAMA -->
+<h2>6. Cronograma de Entrega — Opción 2 (Recomendada)</h2>
+<table>
+  <tr>
+    <td style="width:20%;background:#f8fafc;border-top:4px solid #2563eb;padding:8px;">
+      <div style="font-size:7.5pt;font-weight:bold;color:#2563eb;text-transform:uppercase;">Semana 1</div>
+      <div style="font-size:9pt;font-weight:bold;color:#1a1a2e;margin:3px 0;">Base de datos y Backend</div>
+      <div style="font-size:8pt;color:#475569;">Diseño de BD, servidor, API y autenticación por roles.</div>
+    </td>
+    <td style="width:20%;background:#f8fafc;border-top:4px solid #4f46e5;padding:8px;">
+      <div style="font-size:7.5pt;font-weight:bold;color:#4f46e5;text-transform:uppercase;">Semana 2</div>
+      <div style="font-size:9pt;font-weight:bold;color:#1a1a2e;margin:3px 0;">API de Módulos</div>
+      <div style="font-size:8pt;color:#475569;">Ventas, lotes, inventario, fórmulas, combos, recargas, 1.1 y caja.</div>
+    </td>
+    <td style="width:20%;background:#f8fafc;border-top:4px solid #7c3aed;padding:8px;">
+      <div style="font-size:7.5pt;font-weight:bold;color:#7c3aed;text-transform:uppercase;">Semana 3</div>
+      <div style="font-size:9pt;font-weight:bold;color:#1a1a2e;margin:3px 0;">Conexión y Pulido</div>
+      <div style="font-size:8pt;color:#475569;">Integración PWA con API, validaciones y rendimiento.</div>
+    </td>
+    <td style="width:20%;background:#f8fafc;border-top:4px solid #0891b2;padding:8px;">
+      <div style="font-size:7.5pt;font-weight:bold;color:#0891b2;text-transform:uppercase;">Semana 4</div>
+      <div style="font-size:9pt;font-weight:bold;color:#1a1a2e;margin:3px 0;">Pruebas y Despliegue</div>
+      <div style="font-size:8pt;color:#475569;">Pruebas móvil/PC, Excel real, HTTPS/SSL y backups.</div>
+    </td>
+    <td style="width:20%;background:#f8fafc;border-top:4px solid #16a34a;padding:8px;">
+      <div style="font-size:7.5pt;font-weight:bold;color:#16a34a;text-transform:uppercase;">Semana 5</div>
+      <div style="font-size:9pt;font-weight:bold;color:#1a1a2e;margin:3px 0;">Capacitación</div>
+      <div style="font-size:8pt;color:#475569;">Entrega formal, capacitación y acompañamiento inicial.</div>
+    </td>
+  </tr>
+</table>
+
+<!-- 7. FORMA DE PAGO -->
+<h2>7. Forma de Pago Sugerida</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Hito</th>
+      <th class="center" style="width:45px;">%</th>
+      <th class="right" style="width:90px;">Opción 1</th>
+      <th class="rec-hdr right" style="width:95px;">Opción 2 (*)</th>
+      <th class="right" style="width:90px;">Opción 3</th>
+      <th>Momento de pago</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>1. Inicio del proyecto</strong></td>
+      <td class="center">40%</td>
+      <td class="right">$560.000</td>
+      <td class="right rec"><strong>$1.280.000</strong></td>
+      <td class="right">$1.680.000</td>
+      <td>Al aprobar la propuesta</td>
+    </tr>
+    <tr>
+      <td class="alt"><strong>2. Avance funcional</strong></td>
+      <td class="center alt">30%</td>
+      <td class="right alt">$420.000</td>
+      <td class="right rec"><strong>$960.000</strong></td>
+      <td class="right alt">$1.260.000</td>
+      <td class="alt">Al entregar versión de pruebas</td>
+    </tr>
+    <tr>
+      <td><strong>3. Entrega final</strong></td>
+      <td class="center">30%</td>
+      <td class="right">$420.000</td>
+      <td class="right rec"><strong>$960.000</strong></td>
+      <td class="right">$1.260.000</td>
+      <td>Tras despliegue y capacitación</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>Medios de pago:</strong> Transferencia bancaria / Nequi / Efectivo — [Agregar cuenta o número]</p>
+
+<!-- 8. EXCLUSIONES -->
+<h2>8. Exclusiones y Propiedad Intelectual</h2>
+<ul>
+  <li><strong>No incluye:</strong> facturación electrónica DIAN, pasarelas de pago en línea, tienda virtual pública, publicación en Play Store / App Store (se instala como PWA desde el navegador), ni digitación manual del inventario físico inicial.</li>
+  <li><strong>Cambios adicionales:</strong> cualquier módulo o ajuste fuera del alcance descrito se cotiza mediante orden de cambio.</li>
+  <li><strong>Propiedad y confidencialidad:</strong> una vez cancelado el 100% del valor acordado, el cliente obtiene el derecho de uso y propiedad del sistema y todos sus datos. Toda la información comercial se maneja bajo estricta confidencialidad.</li>
+</ul>
+
+<!-- 9. ACEPTACIÓN Y FIRMAS -->
+<h2>9. Aceptación de la Propuesta</h2>
+<table>
+  <tr>
+    <td style="background:#f8fafc;padding:9px 12px;font-size:9pt;">
+      <strong>Opción seleccionada:</strong> &nbsp;&nbsp; [ &nbsp; ] Opción 1 (Local) &nbsp;&nbsp;&nbsp; [ &nbsp; ] Opción 2 (Nube *) &nbsp;&nbsp;&nbsp; [ &nbsp; ] Opción 3 (Pro)<br>
+      <strong>Plan de mantenimiento mensual:</strong> &nbsp;&nbsp; [ &nbsp; ] Sí ($150.000 COP/mes) &nbsp;&nbsp;&nbsp; [ &nbsp; ] No
+    </td>
+  </tr>
+</table>
+
+<table style="margin-top:12px;">
+  <tr>
+    <td style="width:50%;padding:14px 16px;background:#ffffff;">
+      <div style="font-size:8pt;font-weight:bold;color:#64748b;text-transform:uppercase;margin-bottom:36px;">Por el Cliente</div>
+      <div style="border-top:1px solid #475569;padding-top:6px;font-size:9pt;color:#1e293b;">
+        <strong>Nombre:</strong> [Nombre del Cliente]<br>
+        <strong>C.C. / NIT:</strong> [Documento]<br>
+        <strong>Fecha:</strong> ____ / ____ / 202__
+      </div>
+    </td>
+    <td style="width:50%;padding:14px 16px;background:#ffffff;">
+      <div style="font-size:8pt;font-weight:bold;color:#64748b;text-transform:uppercase;margin-bottom:36px;">Por el Desarrollador / Proveedor</div>
+      <div style="border-top:1px solid #475569;padding-top:6px;font-size:9pt;color:#1e293b;">
+        <strong>Nombre:</strong> [Tu Nombre / Mundo Tecnología]<br>
+        <strong>C.C. / NIT:</strong> [Documento]<br>
+        <strong>Fecha:</strong> ____ / ____ / 202__
+      </div>
+    </td>
+  </tr>
+</table>
+
+<p style="text-align:center;font-size:8pt;color:#64748b;margin-top:18px;padding-top:8px;border-top:1px solid #e2e8f0;">
+  Propuesta Técnica y Económica — Perfumes Granja · Documento generado a partir del alcance funcional del proyecto.
+</p>
+
+</body>
+</html>
